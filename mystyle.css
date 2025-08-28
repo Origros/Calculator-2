@@ -1,0 +1,134 @@
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+.stage {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+body {
+  display: flex;
+  justify-content: center; /* אופקית */
+  align-items: center;     /* אנכית */
+  background: linear-gradient(90deg, #ffb347, #ff6fb5);
+}
+
+.phone {
+  position: relative;
+  width: min(380px, 92vw);
+  border-radius: 28px;
+  overflow: visible;
+  background: linear-gradient(145deg, #2a1b3d, #0b0c11);
+  box-shadow: 0 20px 60px rgba(17,19,26,.25);
+}
+
+/* מעטפת לגובה קבוע כדי שנוכל "להניח" עליה את הריבוע */
+.stack{
+  position: relative;
+  height: 260px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+}
+
+/* הריבוע הכהה (סגול כהה -> שחור) שיוצא למעלה */
+.panel{
+  position:absolute;
+  top:-20px; /* יוצא החוצה */
+  width: 82%;
+  aspect-ratio: 1 / 1;       /* ריבוע אמיתי */
+  border-radius:24px;
+  background: linear-gradient(145deg, #2a1b3d, #0b0c11);
+  box-shadow: 0 24px 60px rgba(0,0,0,.35);
+  z-index: 1;
+}
+
+/* הכרטיס הלבן שמעל – רחב ב-10px מה-panel */
+.card{
+  position:relative;
+  width: calc(82% + 10px);
+  background:#fff;
+  border-radius:20px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.10);
+  z-index: 2;              /* מעל הריבוע */
+  overflow:hidden;         /* עיגול פינות נקי */
+  
+}
+
+/* תצוגה בתוך הכרטיס (ללא רקע כהה כאן) */
+.display{
+  padding:18px 16px 8px;
+  color: #f7f7fb;
+  background: transparent;
+  
+}
+.mini{
+  min-height:22px;
+  font-size:14px;
+  color:#8b90a5;
+  text-align:left; direction:ltr;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.big{
+  font-variant-numeric: tabular-nums;
+  text-align:left; direction:ltr;
+  font-weight:700; font-size:44px; line-height:1.15;
+}
+
+/* לוח המקשים בתוך הכרטיס */
+.pad{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap:8px; row-gap:6px;
+  padding:14px;
+  background:#f7f7fb;
+  border-radius:24px;
+  
+}
+
+.k{
+  appearance:none; border:0; background:transparent; color:#11131a;
+  font-weight:500; font-size:20px; padding:16px 8px; border-radius:16px;
+  cursor:pointer; outline:none; position:relative;
+  padding-bottom: 20px;
+}
+.k:not(.eq)::before{
+  content:"";position:absolute;inset:-1px 0 0 0;height:1px;background:#ececf3;
+  transform:translateY(-7px);
+}
+.k:nth-child(-n+4)::before{ display:none }
+.k:hover{ background:#f0f1f7 }
+.k:active{ transform:translateY(1px) }
+.op{ color:#ff4b8b; font-weight:700 }
+.wide{ grid-column: span 2; text-align:center }
+
+.eq-floating {
+  position: absolute;
+  left:50%; bottom:-40px;
+  transform: translateX(-50%);
+  min-width: 58%;
+  padding:16px 20px;
+  border:none; border-radius:999px;
+  color:#fff; font-size:20px; font-weight:700; cursor:pointer;
+  background: linear-gradient(90deg, #ff6a88, #ffb86c);
+  box-shadow: 0 12px 28px rgba(255,106,136,.35);
+
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.eq-floating:hover {
+  transform: translateX(-50%) translateY(-6px) scale(1.05);
+  box-shadow: 0 16px 32px rgba(255,106,136,.55);
+}
+
+
+
+/* רספונסיביות קטנה */
+@media (max-width:360px){
+  .big{ font-size:38px }
+  .k{ font-size:18px }
+}
